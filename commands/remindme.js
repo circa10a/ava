@@ -20,16 +20,17 @@ const remindMe = (opts = {}) => {
       const thingToRemind =  message.content.split(' ').slice(3).join(' ');
 
       try {
-        db.data.reminders.push({
-          channelId: message.channelId,
-          guildId: message.guildId,
-          messageId: message.id,
-          reminder: thingToRemind,
-          user: message.author.username,
-          createdTimestamp: message.createdTimestamp,
-          remindTime,
+        db.update(draft => {
+          draft.reminders.push({
+            channelId: message.channelId,
+            guildId: message.guildId,
+            messageId: message.id,
+            reminder: thingToRemind,
+            user: message.author.username,
+            createdTimestamp: message.createdTimestamp,
+            remindTime,
+          });
         });
-        db.write();
         message.reply(`Got it. Will remind you to ${thingToRemind}`);
         return;
       } catch(e) {

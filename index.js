@@ -39,9 +39,9 @@ if (!discordEnabled && !slackEnabled) {
 
   let db = null;
   if (AVA_ENABLE_REMINDERS) {
-    const dbFile = path.join(dbDir, 'db.json');
+    const dbFile = path.join(dbDir, 'db.jsonl');
     logger.info(`Reminders enabled. Initializing database at ${dbFile}`);
-    db = await initDB({ file: dbFile });
+    db = initDB({ file: dbFile });
     const remindMeCommand = remindMe({ db });
     commands.push(remindMeCommand);
   }
